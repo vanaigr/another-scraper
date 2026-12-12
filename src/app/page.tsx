@@ -10,6 +10,10 @@ const bannedCompanies = [
     'Alignerr',
     'CyberCoders',
     'Hire Feed', // micro1/outlier.ai
+    'Insight Global',
+    'Go Offer',
+    'Great Value Hiring', // micro1
+    'HRCap, Inc.',
 
     'Crossing Hurdles',
     'Jobright.ai',
@@ -34,6 +38,8 @@ const bannedCompanies = [
     'Applicantz',
     'Motion Recruitment',
     'TalentAlly',
+    'HireTalent - Staffing & Recruiting Firm',
+    'HireQ Talent',
 
     // ask more questions
     'Rally',
@@ -44,6 +50,7 @@ const bannedCompanies = [
     'Southwest Airlines',
     'OnePay',
     'PlanIT Group, LLC', // borken (sic)
+    'SHI International Corp.',
 
     // spammy
     'Veeva Systems',
@@ -98,11 +105,11 @@ export default async function() {
 
         let match = true
 
-        const strictTypescript = desc.includes('typescript') || desc.includes('type script')
-        const looseTypeScript = dbJob.jobDescription.includes('Node')
+        const strictTypescript = true //desc.includes('c#') || desc.includes('.net') //desc.includes('typescript') || desc.includes('type script')
+        const looseTypeScript = false/*dbJob.jobDescription.includes('Node')
             || desc.includes('nodejs')
             || dbJob.jobDescription.includes('React')
-            || desc.includes('react')
+            || desc.includes('react')*/
 
         if(strictTypescript) matchStrict++
         if(looseTypeScript) matchLoose++
@@ -133,6 +140,7 @@ export default async function() {
             experience++
         }
 
+        // TODO: linkedin.com/jobs/view/4412388768/?lipi=urn%3Ali%3Apage%3Ad_flagship3_opportunity_tracker%3BFHWd4Q5dS4mpM7SoOKb%2F8g%3D%3D
         const bs1 = /Role: [\s\S]*?Location: Remote \(Work from Anywhere\)[\s\S]*?Payout: [\s\S]*?Role Overview:[\s\S]*?Key Responsibilities:[\s\S]+?Required Skills & Qualifications:[\s\S]*?Equal Opportunity Employer:[\s\S]*?We hire based on skills and expertise\. All qualified candidates are welcome regardless of background, experience, or prior employment history\. Applications are reviewed solely on demonstrated technical ability and qualifications\.[\s\S]*?Apply Now!/.test(dbJob.jobDescription)
         const bs2 = bstences.filter(sentence => desc.includes(sentence)).length === bstences.length
 

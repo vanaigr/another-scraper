@@ -31,13 +31,14 @@ await page.keyboard.press('Enter');
 
     url.searchParams.set('keywords', 'typescript')
     //url.searchParams.set('keywords', 'full stack')
+    //url.searchParams.set('keywords', 'backend')
 
-    //url.searchParams.set('geoId', '103644278') // United States
-    //url.searchParams.set('f_SAL', 'f_SA_id_225001:272001') // remote
+    url.searchParams.set('geoId', '103644278') // United States
+    url.searchParams.set('f_SAL', 'f_SA_id_225001:272001') // remote
 
-    url.searchParams.set('geoId', '101949407') // Illinois
+    //url.searchParams.set('geoId', '101949407') // Illinois
 
-    //url.searchParams.set('f_AL', 'true') // easy apply
+    url.searchParams.set('f_AL', 'true') // easy apply
 
     log.I('Opening ', [url.toString()])
     await page.goto(url.toString())
